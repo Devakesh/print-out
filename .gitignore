@@ -1,0 +1,22 @@
+# Maven target directory
+target/
+
+# Eclipse files
+.settings/
+.project
+.classpath
+
+# Log files
+*.log
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDE specific
+.vscode/
+.idea/
+*.iml
+
+# Environment files
+.env

@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Printout Result</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 600px;
+            margin: 50px auto;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        .container {
+            background-color: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #333;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .result-box {
+            background-color: #e8f5e9;
+            padding: 20px;
+            border-radius: 5px;
+            border-left: 5px solid #4CAF50;
+            margin-bottom: 20px;
+        }
+        .result-item {
+            margin-bottom: 15px;
+        }
+        .label {
+            font-weight: bold;
+            color: #555;
+            display: block;
+            margin-bottom: 5px;
+        }
+        .value {
+            color: #333;
+            font-size: 18px;
+            word-wrap: break-word;
+        }
+        .timestamp {
+            color: #666;
+            font-size: 14px;
+        }
+        a {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 10px 20px;
+            background-color: #4CAF50;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+        }
+        a:hover {
+            background-color: #45a049;
+        }
+        .footer {
+            text-align: center;
+            margin-top: 20px;
+            color: #777;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Printout Result</h1>
+
+        <div class="result-box">
+            <div class="result-item">
+                <span class="label">Your Data:</span>
+                <span class="value" th:text="${inputData}"></span>
+            </div>
+
+            <div class="result-item">
+                <span class="label">Saved at:</span>
+                <span class="timestamp" th:text="${#temporals.format(savedData.createdAt, 'yyyy-MM-dd HH:mm:ss')}"></span>
+            </div>
+
+            <div class="result-item">
+                <span class="label">Record ID:</span>
+                <span class="value" th:text="${savedData.id}"></span>
+            </div>
+        </div>
+
+        <a href="/">← Enter New Data</a>
+
+        <div class="footer">
+            <p>Data has been successfully saved to the database.</p>
+        </div>
+    </div>
+</body>
+</html>
